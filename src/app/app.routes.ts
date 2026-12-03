@@ -13,5 +13,4 @@ export const routes: Routes = [
     {path:"task-list",component:TasklistComponent},
     {path:"task-form",component:TaskformComponent},
     {path:"dashcoard",component:DashboardComponent}
-
 ];
