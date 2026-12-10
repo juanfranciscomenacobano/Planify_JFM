@@ -7,7 +7,7 @@ import { TaskformComponent } from './components/task/taskform/taskform.component
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 
 export const routes: Routes = [
-    {path:"home",component:HomeComponent},
+    {path:"",component:HomeComponent},
     {path:"login",component:LoginComponent},
     {path:"signin",component:SigninComponent},
     {path:"task-list",component:TasklistComponent},

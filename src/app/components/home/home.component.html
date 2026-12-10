@@ -1,1 +1,16 @@
-<p>home works!</p>
+
+@if(tasks.length > 0){
+    <ul>
+    @for(task of tasks ; track task.id){
+        <li [ngStyle]="{'font-weight':task.priority ==='high'?'bold':'normal'}">{{task.title}}. -- Estado: 
+            <span class="badge" [ngClass]="{
+                'bg-primary':task.status=='in-progress',
+                'bg-success':task.status=='completed',
+                'bg-danger':task.status=='pending'
+            }">{{task.status}}</span>
+        </li>
+    }
+    </ul>
+} @else {
+    <p>No hay tareas</p>
+}
