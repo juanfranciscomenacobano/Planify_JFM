@@ -1,1 +1,84 @@
-<p>tasklist works!</p>
+<div class="container">
+
+  @if (tasks.length > 0) {
+    <table class="table table-striped">
+      <thead>
+        <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Descripción</th>
+            <th scope="col">Prioridad</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        @for (task of tasks; track task.id) {
+          <tr [ngStyle]="{'text-decoration':task.status=='completed'?'line-through':'inherit',
+                          'opacity':task.status=='completed'?'0.6':'inherit'}">
+            <td>{{ task.title | titlecase }}</td>
+            <td>{{ task.description }}</td>
+
+            <td>
+              @switch (task.priority) {
+                @case ('high') { 
+                    @if(task.status !=='completed'){
+                        <i class="bi-arrow-down-circle-fill"></i>
+                    }
+                    <span class="badge" [ngClass]="{'bg-danger':task.priority}">Alta</span>
+                }
+
+                @case ('medium') {
+                    @if(task.status !=='completed'){
+                        <i class="bi-arrow-up-circle-fill"></i>
+                    }
+                    @if(task.status !=='completed'){
+                        <i class="bi-arrow-down-circle-fill"></i>
+                    }
+                    <span class="badge" [ngClass]="{'bg-warning text-dark':task.priority}">Media</span>
+                }
+
+                @case ('low') { 
+                    @if(task.status !=='completed'){
+                        <i class="bi-arrow-up-circle-fill"></i>
+                    }
+                    <span class="badge" [ngClass]="{'bg-info':task.priority}">Baja</span>
+                }
+              }
+            </td>
+
+            <td>
+              @switch (task.status) {
+                @case ('pending') {
+                    <i class="bi-play-fill"></i>
+                    <span class="badge" [ngClass]="{'text-danger fw-bold':task.status}">Pendiente</span>
+                }
+                @case ('in-progress') {
+                    <i class="bi-check-lg"></i>
+                    <span class="badge" [ngClass]="{'text-primary fw-bold':task.status}">En progreso</span>
+                }
+                @case ('completed') {
+                    <i class="bi-arrow-return-right"></i>
+                    <span class="badge" [ngClass]="{'text-success fw-bold':task.status}">Completada</span>
+                }
+              }
+            </td>
+
+            <td [ngStyle]="{'background-color':task.priority=='high'?'red':'inherit'}">{{ task.dueAt | date:'dd/MM/yyyy' }}</td>
+            <td>
+               <i class="bi-pencil-square"></i>
+               <i class="bi-trash"></i>
+            </td>
+          </tr>
+        }
+
+      </tbody>
+    </table>
+  } @else {
+    <div class="alert alert-info">
+      No hay tareas disponibles
+    </div>
+  }
+
+</div>
