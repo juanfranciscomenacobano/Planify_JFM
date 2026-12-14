@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Task } from '../../../models/Task';
+import { TruncatePipe } from '../../../pipes/truncate.pipe';
 
 @Component({
   selector: 'app-tasklist',
-  imports: [CommonModule],
+  imports: [CommonModule, TruncatePipe],
   templateUrl: './tasklist.component.html',
   styleUrl: './tasklist.component.css'
 })
