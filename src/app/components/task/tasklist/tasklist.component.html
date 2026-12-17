@@ -1,5 +1,8 @@
 <div class="container">
-
+<div class="input-group flex-nowrap">
+  <span class="input-group-text" id="addon-wrapping">Buscar tareas</span>
+  <input (keyup)="buscarTarea($event)" type="text" class="form-control" placeholder="Buscar tareas" aria-describedby="addon-wrapping">
+</div>
   @if (tasks.length > 0) {
     <table class="table table-striped">
       <thead>
@@ -14,7 +17,7 @@
       </thead>
       <tbody>
 
-        @for (task of tasks; track task.id) {
+        @for (task of Taskfilter; track task.id) {
           <tr [ngStyle]="{'text-decoration':task.status=='completed'?'line-through':'inherit',
                           'opacity':task.status=='completed'?'0.6':'inherit'}">
             <td>{{ task.title | titlecase }}</td>
@@ -24,24 +27,24 @@
               @switch (task.priority) {
                 @case ('high') { 
                     @if(task.status !=='completed'){
-                        <i class="bi-arrow-down-circle-fill"></i>
+                        <span (click)="bajarPrioridad(task)"><i class="bi-arrow-down-circle-fill"></i></span>
                     }
                     <span class="badge" [ngClass]="{'bg-danger':task.priority}">Alta</span>
                 }
 
                 @case ('medium') {
                     @if(task.status !=='completed'){
-                        <i class="bi-arrow-up-circle-fill"></i>
+                        <span (click)="subirPrioridad(task)"><i class="bi-arrow-up-circle-fill"></i></span>
                     }
                     @if(task.status !=='completed'){
-                        <i class="bi-arrow-down-circle-fill"></i>
+                        <span (click)="bajarPrioridad(task)"><i class="bi-arrow-down-circle-fill"></i></span>
                     }
                     <span class="badge" [ngClass]="{'bg-warning text-dark':task.priority}">Media</span>
                 }
 
                 @case ('low') { 
                     @if(task.status !=='completed'){
-                        <i class="bi-arrow-up-circle-fill"></i>
+                        <span (click)="subirPrioridad(task)"><i class="bi-arrow-up-circle-fill"></i></span>
                     }
                     <span class="badge" [ngClass]="{'bg-info':task.priority}">Baja</span>
                 }
@@ -51,15 +54,15 @@
             <td>
               @switch (task.status) {
                 @case ('pending') {
-                    <i class="bi-play-fill"></i>
+                    <span><i class="bi-play-fill"></i></span>
                     <span class="badge" [ngClass]="{'text-danger fw-bold':task.status}">Pendiente</span>
                 }
                 @case ('in-progress') {
-                    <i class="bi-check-lg"></i>
+                    <span><i class="bi-check-lg"></i></span>
                     <span class="badge" [ngClass]="{'text-primary fw-bold':task.status}">En progreso</span>
                 }
                 @case ('completed') {
-                    <i class="bi-arrow-return-right"></i>
+                    <span><i class="bi-arrow-return-right"></i></span>
                     <span class="badge" [ngClass]="{'text-success fw-bold':task.status}">Completada</span>
                 }
               }

@@ -34,7 +34,7 @@ export class TasklistComponent {
     title: 'Comprar material escolar',
     description: 'Adquirir cuadernos, rotuladores y carpetas.',
     priority: 'medium',
-    status: 'completed',
+    status: 'pending',
     createdAt: '2026-04-06T17:00:00',
     dueAt: '2026-04-08T14:00:00'
   },
@@ -57,4 +57,34 @@ export class TasklistComponent {
     dueAt: '2026-04-12T20:00:00'
   }
   ];
+
+  Taskfilter = structuredClone(this.tasks);
+
+  subirPrioridad(task:Task):void{
+    switch (task.priority) {
+      case 'low':
+        task.priority='medium'
+        break;
+      case 'medium':
+        task.priority='high'
+        break;
+    }
+    
+  }
+  bajarPrioridad(task:Task):void{
+    switch (task.priority) {
+      case 'high':
+        task.priority = 'medium'
+        break;
+      case 'medium':
+        task.priority = 'low'
+        break;
+    }    
+    }
+    buscarTarea(evento:Event):void{
+      const campoBusqueda = evento.target as HTMLInputElement;
+      const valorBusqueda = campoBusqueda.value;
+    
+      this.Taskfilter = this.tasks.filter((tarea:Task) => {return tarea.title.toLowerCase().includes(valorBusqueda.toLowerCase())});
+    }
 }
